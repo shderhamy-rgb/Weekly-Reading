@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emotional Deprivation Lifetrap Questionnaire</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: #222;
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f9fafb;
+        }
+        .card {
+            background: #ffffff;
+            padding: 24px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+            margin-bottom: 20px;
+        }
+        h1 {
+            font-size: 1.6rem;
+            margin-top: 0;
+            color: #111827;
+        }
+        .key-list {
+            background: #f3f4f6;
+            padding: 14px 18px;
+            border-radius: 8px;
+            font-size: 0.92rem;
+            margin-bottom: 24px;
+        }
+        .key-list ul {
+            margin: 6px 0 0;
+            padding-left: 18px;
+        }
+        .question-block {
+            margin-bottom: 22px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        .question-text {
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        .options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .option-label {
+            flex: 1;
+            min-width: 44px;
+            text-align: center;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            padding: 8px 4px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            user-select: none;
+        }
+        .option-label:hover {
+            background-color: #eff6ff;
+            border-color: #3b82f6;
+        }
+        .option-label input {
+            display: none;
+        }
+        .option-label:has(input:checked) {
+            background-color: #2563eb;
+            color: white;
+            border-color: #2563eb;
+            font-weight: bold;
+        }
+        button {
+            width: 100%;
+            padding: 14px;
+            font-size: 1rem;
+            font-weight: 600;
+            color: white;
+            background-color: #2563eb;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #1d4ed8;
+        }
+        #result {
+            display: none;
+            margin-top: 24px;
+            padding: 20px;
+            border-radius: 10px;
+            background-color: #eff6ff;
+            border-left: 5px solid #2563eb;
+        }
+        .score-number {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #1e3a8a;
+        }
+        .warning-note {
+            margin-top: 12px;
+            padding: 12px;
+            background-color: #fef3c7;
+            border-left: 4px solid #d97706;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            color: #92400e;
+        }
+        .error-msg {
+            color: #dc2626;
+            font-weight: 600;
+            margin-top: 12px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h1>Emotional Deprivation Lifetrap Questionnaire</h1>
+    <p>Rate each statement from <strong>1 to 6</strong> based on how well it describes you.</p>
+    
+    <div class="key-list">
+        <strong>Scoring Key:</strong>
+        <ul>
+            <li>1 - Completely untrue of me</li><li>2 - Mostly untrue of me</li><li>3 - Slightly more true than untrue of me</li><li>4 - Moderately true of me</li><li>5 - Mostly true of me</li><li>6 - Describes me perfectly</li>
+        </ul>
+    </div>
+
+    <form id="quizForm">
+        <div id="questionsContainer"></div>
+        <button type="submit">Calculate My Score</button>
+        <div id="errorMsg" class="error-msg">Please answer all 10 questions before submitting.</div>
+    </form>
+
+    <div id="result">
+        <div>Your Total Emotional Deprivation Score:</div>
+        <div class="score-number" id="scoreDisplay"></div>
+        <p id="interpretationDisplay"></p>
+        <div id="highItemWarning" class="warning-note" style="display: none;">
+            <strong>Note:</strong> You rated at least one statement as a 5 or 6. Even though your total score is in the low range, this lifetrap may still apply to you.
+        </div>
+    </div>
+</div>
+
+<script>
+    const questions = ["I need more love than I get.", "No one really understands me.", "I am often attracted to cold partners who can\u2019t meet my needs.", "I feel disconnected, even from the people who are closest to me.", "I have not had one special person I love who wants to share him/herself with me and cares deeply about what happens to me.", "No one is there to give me warmth, holding, and affection.", "I do not have someone who really listens and is tuned into my true needs and feelings.", "It is hard for me to let people guide or protect me, even though it is what I want inside.", "It is hard for me to let people love me.", "I am lonely a lot of the time."];
+    const container = document.getElementById("questionsContainer");
+
+    // Render all questions dynamically
+    questions.forEach((q, index) => {
+        const qNum = index + 1;
+        let optionsHtml = "";
+        for (let val = 1; val <= 6; val++) {
+            optionsHtml += `
+                <label class="option-label">
+                    <input type="radio" name="q${qNum}" value="${val}">
+                    ${val}
+                </label>
+            `;
+        }
+
+        const block = document.createElement("div");
+        block.className = "question-block";
+        block.innerHTML = `
+            <div class="question-text">${qNum}. ${q}</div>
+            <div class="options">${optionsHtml}</div>
+        `;
+        container.appendChild(block);
+    });
+
+    // Handle form submission
+    document.getElementById("quizForm").addEventListener("submit", function(e) {
+        e.preventDefault();
+        let total = 0;
+        let hasFiveOrSix = false;
+        let allAnswered = true;
+
+        for (let i = 1; i <= questions.length; i++) {
+            const selected = document.querySelector(`input[name="q${i}"]:checked`);
+            if (!selected) {
+                allAnswered = false;
+                break;
+            }
+            const val = parseInt(selected.value, 10);
+            total += val;
+            if (val >= 5) {
+                hasFiveOrSix = true;
+            }
+        }
+
+        const errorMsg = document.getElementById("errorMsg");
+        const resultDiv = document.getElementById("result");
+
+        if (!allAnswered) {
+            errorMsg.style.display = "block";
+            resultDiv.style.display = "none";
+            return;
+        }
+
+        errorMsg.style.display = "none";
+
+        let interpretation = "";
+        if (total <= 19) {
+            interpretation = "<strong>Very low (10–19):</strong> This lifetrap probably does not apply to you.";
+        } else if (total <= 29) {
+            interpretation = "<strong>Fairly low (20–29):</strong> This lifetrap may only apply occasionally.";
+        } else if (total <= 39) {
+            interpretation = "<strong>Moderate (30–39):</strong> This lifetrap is an issue in your life.";
+        } else if (total <= 49) {
+            interpretation = "<strong>High (40–49):</strong> This is definitely an important lifetrap for you.";
+        } else {
+            interpretation = "<strong>Very high (50–60):</strong> This is definitely one of your core lifetraps.";
+        }
+
+        document.getElementById("scoreDisplay").textContent = `${total} / 60`;
+        document.getElementById("interpretationDisplay").innerHTML = interpretation;
+
+        const warningDiv = document.getElementById("highItemWarning");
+        if (hasFiveOrSix && total <= 29) {
+            warningDiv.style.display = "block";
+        } else {
+            warningDiv.style.display = "none";
+        }
+
+        resultDiv.style.display = "block";
+        resultDiv.scrollIntoView({ behavior: "smooth" });
+    });
+</script>
+
+</body>
+</html>
