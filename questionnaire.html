@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Social Exclusion Lifetrap Questionnaire</title>
+<style>
+:root {
+  --paper: #e8e0ce; --ink: #211e19; --line: #9c927f;
+  --panel: rgba(255,255,255,.24); --accent: #354f69;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; padding: 28px 16px 48px; background: var(--paper);
+  color: var(--ink); font: 17px/1.5 Georgia, "Times New Roman", serif;
+}
+main { width: min(100%, 980px); margin: 0 auto; }
+header { text-align: center; margin-bottom: 24px; }
+h1 { font-size: clamp(1.5rem, 4vw, 2rem); font-weight: normal; }
+.intro { max-width: 800px; margin: auto; }
+hr { border: 0; border-top: 1px solid var(--line); margin: 24px 0; }
+.section-title { text-align: center; font-size: 1.05rem; font-weight: normal; }
+.scale-list { max-width: 760px; margin: auto; padding-left: 2rem; }
+.warning, .result-warning {
+  margin: 24px 0; padding: 14px 16px;
+  border-left: 4px solid #9a6a2c; background: var(--panel);
+}
+.name-panel, .question, .results {
+  border: 1px solid var(--line); background: var(--panel);
+  padding: 16px; margin: 0 0 14px;
+}
+.name-panel > label:first-child { display: block; font-weight: bold; margin-bottom: 7px; }
+input[type="text"] {
+  width: 100%; max-width: 480px; min-height: 44px;
+  padding: 10px 12px; border: 1px solid #857b69; border-radius: 4px;
+  background: #fffdf8; color: #211e19; font: inherit;
+}
+.question { min-width: 0; }
+.question legend { width: 100%; padding: 0 0 12px; }
+.choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.choice {
+  display: flex; align-items: center; gap: 9px; min-height: 42px;
+  padding: 7px 9px; border: 1px solid #b5aa96; border-radius: 4px;
+  background: rgba(255,255,255,.35); cursor: pointer;
+}
+.choice:has(input:checked) { border-color: var(--accent); background: rgba(53,79,105,.13); }
+.choice input { accent-color: var(--accent); }
+.choice-number { font-weight: bold; min-width: 14px; }
+button, .return-link {
+  display: inline-block; border: 0; border-radius: 5px; padding: 12px 20px;
+  background: var(--accent); color: white; font: inherit; text-decoration: none; cursor: pointer;
+}
+button:hover, .return-link:hover { background: #263d55; }
+button:disabled { opacity: .65; cursor: wait; }
+button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid #b46b22; outline-offset: 3px; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.results { margin-top: 24px; }
+.results h2 { font-weight: normal; }
+.score { font-size: 1.5rem; font-weight: bold; }
+.answer-list { padding-left: 1.5rem; }
+.status { margin-top: 12px; font-weight: bold; }
+.small-note { font-size: .9rem; }
+[hidden] { display: none !important; }
+@media (max-width: 620px) {
+  body { padding: 18px 12px 34px; font-size: 16px; }
+  .choices { grid-template-columns: 1fr; }
+  .question, .name-panel { padding: 13px; }
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>Social Exclusion Lifetrap Questionnaire</h1>
+  <p class="intro">This questionnaire will measure your Social Exclusion lifetrap.
+  Answer the questions using the following scale:</p>
+</header>
+<hr>
+<h2 class="section-title">SCORING KEY</h2>
+<ol class="scale-list">
+  <li>Completely untrue of me</li>
+  <li>Mostly untrue of me</li>
+  <li>Slightly more true than untrue of me</li>
+  <li>Moderately true of me</li>
+  <li>Mostly true of me</li>
+  <li>Describes me perfectly</li>
+</ol>
+<hr>
+<p class="warning"><strong>Important:</strong> If you have any 5â€™s or 6â€™s on this
+questionnaire, this lifetrap may still apply to you, even if your score is in the
+low range.</p>
+
+<form id="questionnaireForm">
+  <section class="name-panel">
+    <label for="memberName">Your name</label>
+    <input id="memberName" name="memberName" type="text" maxlength="100"
+           autocomplete="name" required placeholder="Enter your name">
+  </section>
+  <div id="questions"><fieldset class="question"><legend><strong>1.</strong> I feel very self-conscious in social situations.</legend><div class="choices"><label class="choice" for="q1_1"><input id="q1_1" type="radio" name="q1" value="1" required><span class="choice-number">1</span><span>Completely untrue of me</span></label><label class="choice" for="q1_2"><input id="q1_2" type="radio" name="q1" value="2" required><span class="choice-number">2</span><span>Mostly untrue of me</span></label><label class="choice" for="q1_3"><input id="q1_3" type="radio" name="q1" value="3" required><span class="choice-number">3</span><span>Slightly more true than untrue of me</span></label><label class="choice" for="q1_4"><input id="q1_4" type="radio" name="q1" value="4" required><span class="choice-number">4</span><span>Moderately true of me</span></label><label class="choice" for="q1_5"><input id="q1_5" type="radio" name="q1" value="5" required><span class="choice-number">5</span><span>Mostly true of me</span></label><label class="choice" for="q1_6"><input id="q1_6" type="radio" name="q1" value="6" required><span class="choice-number">6</span><span>Describes me perfectly</span></label></div></fieldset>\n<fieldset class="question"><legend><strong>2.</strong> I feel dull and boring at parties and other gatherings. I never know what to say.</legend><div class="choices"><label class="choice" for="q2_1"><input id="q2_1" type="radio" name="q2" value="1" required><span class="choice-number">1</span><span>Completely untrue of me</span></label><label class="choice" for="q2_2"><input id="q2_2" type="radio" name="q2" value="2" required><span class="choice-number">2</span><span>Mostly untrue of me</span></label><label class="choice" for="q2_3"><input id="q2_3" type="radio" name="q2" value="3" required><span class="choice-number">3</span><span>Slightly more true than untrue of me</span></label><label class="choice" for="q2_4"><input id="q2_4" type="radio" name="q2" value="4" required><span class="choice-number">4</span><span>Moderately true of me</span></label><label class="choice" for="q2_5"><input id="q2_5" type="radio" name="q2" value="5" required><span class="choice-number">5</span><span>Mostly true of me</span></label><label class="choice" for="q2_6"><input id="q2_6" type="radio" name="q2" value="6" required><span class="choice-number">6</span><span>Describes me perfectly</span></label></div></fieldset>\n<fieldset class="question"><legend><strong>3.</strong> The people I want as friends are above me in some way (e.g., looks, popularity, wealth, status, education, career).</legend><div class="choices"><label class="choice" for="q3_1"><input id="q3_1" type="radio" name="q3" value="1" required><span class="choice-number">1</span><span>Completely untrue of me</span></label><label class="choice" for="q3_2"><input id="q3_2" type="radio" name="q3" value="2" required><span class="choice-number">2</span><span>Mostly untrue of me</span></label><label class="choice" for="q3_3"><input id="q3_3" type="radio" name="q3" value="3" required><span class="choice-number">3</span><span>Slightly more true than untrue of me</span></label><label class="choice" for="q3_4"><input id="q3_4" type="radio" name="q3" value="4" required><span class="choice-number">4</span><span>Moderately true of me</span></label><label class="choice" for="q3_5"><input id="q3_5" type="radio" name="q3" value="5" required><span class="choice-number">5</span><span>Mostly true of me</span></label><label class="choice" for="q3_6"><input id="q3_6" type="radio" name="q3" value="6" required><span class="choice-number">6</span><span>Describes me perfectly</span></label></div></fieldset>\n<fieldset class="question"><legend><strong>4.</strong> I would rather avoid than attend most social functions.</legend><div class="choices"><label class="choice" for="q4_1"><input id="q4_1" type="radio" name="q4" value="1" required><span class="choice-number">1</span><span>Completely untrue of me</span></label><label class="choice" for="q4_2"><input id="q4_2" type="radio" name="q4" value="2" required><span class="choice-number">2</span><span>Mostly untrue of me</span></label><label class="choice" for="q4_3"><input id="q4_3" type="radio" name="q4" value="3" required><span class="choice-number">3</span><span>Slightly more true than untrue of me</span></label><label class="choice" for="q4_4"><input id="q4_4" type="radio" name="q4" value="4" required><span class="choice-number">4</span><span>Moderately true of me</span></label><label class="choice" for="q4_5"><input id="q4_5" type="radio" name="q4" value="5" required><span class="choice-number">5</span><span>Mostly true of me</span></label><label class="choice" for="q4_6"><input id="q4_6" type="radio" name="q4" value="6" required><span class="choice-number">6</span><span>Describes me perfectly</span></label></div></fieldset>\n<fieldset class="question"><legend><strong>5.</strong> I feel unattractiveâ€”too fat, thin, tall, short, ugly, etc.</legend><div class="choices"><label class="choice" for="q5_1"><input id="q5_1" type="radio" name="q5" value="1" required><span class="choice-number">1</span><span>Completely untrue of me</span></label><label class="choice" for="q5_2"><input id="q5_2" type="radio" name="q5" value="2" required><span class="choice-number">2</span><span>Mostly untrue of me</span></label><label class="choice" for="q5_3"><input id="q5_3" type="radio" name="q5" value="3" required><span class="choice-number">3</span><span>Slightly more true than untrue of me</span></label><label class="choice" for="q5_4"><input id="q5_4" type="radio" name="q5" value="4" required><span class="choice-number">4</span><span>Moderately true of me</span></label><label class="choice" for="q5_5"><input id="q5_5" type="radio" name="q5" value="5" required><span class="choice-number">5</span><span>Mostly true of me</span></label><label class="choice" for="q5_6"><input id="q5_6" type="radio" name="q5" value="6" required><span class="choice-number">6</span><span>Describes me perfectly</span></label></div></fieldset>\n<fieldset class="question"><legend><strong>6.</strong> I feel fundamentally different from other people.</legend><div class="choices"><label class="choice" for="q6_1"><input id="q6_1" type="radio" name="q6" value="1" required><span class="choice-number">1</span><span>Completely untrue of me</span></label><label class="choice" for="q6_2"><input id="q6_2" type="radio" name="q6" value="2" required><span class="choice-number">2</span><span>Mostly untrue of me</span></label><label class="choice" for="q6_3"><input id="q6_3" type="radio" name="q6" value="3" required><span class="choice-number">3</span><span>Slightly more true than untrue of me</span></label><label class="choice" for="q6_4"><input id="q6_4" type="radio" name="q6" value="4" required><span class="choice-number">4</span><span>Moderately true of me</span></label><label class="choice" for="q6_5"><input id="q6_5" type="radio" name="q6" value="5" required><span class="choice-number">5</span><span>Mostly true of me</span></label><label class="choice" for="q6_6"><input id="q6_6" type="radio" name="q6" value="6" required><span class="choice-number">6</span><span>Describes me perfectly</span></label></div></fieldset>\n<fieldset class="question"><legend><strong>7.</strong> I do not belong anywhere. I am a loner.</legend><div class="choices"><label class="choice" for="q7_1"><input id="q7_1" type="radio" name="q7" value="1" required><span class="choice-number">1</span><span>Completely untrue of me</span></label><label class="choice" for="q7_2"><input id="q7_2" type="radio" name="q7" value="2" required><span class="choice-number">2</span><span>Mostly untrue of me</span></label><label class="choice" for="q7_3"><input id="q7_3" type="radio" name="q7" value="3" required><span class="choice-number">3</span><span>Slightly more true than untrue of me</span></label><label class="choice" for="q7_4"><input id="q7_4" type="radio" name="q7" value="4" required><span class="choice-number">4</span><span>Moderately true of me</span></label><label class="choice" for="q7_5"><input id="q7_5" type="radio" name="q7" value="5" required><span class="choice-number">5</span><span>Mostly true of me</span></label><label class="choice" for="q7_6"><input id="q7_6" type="radio" name="q7" value="6" required><span class="choice-number">6</span><span>Describes me perfectly</span></label></div></fieldset>\n<fieldset class="question"><legend><strong>8.</strong> I always feel on the outside of groups.</legend><div class="choices"><label class="choice" for="q8_1"><input id="q8_1" type="radio" name="q8" value="1" required><span class="choice-number">1</span><span>Completely untrue of me</span></label><label class="choice" for="q8_2"><input id="q8_2" type="radio" name="q8" value="2" required><span class="choice-number">2</span><span>Mostly untrue of me</span></label><label class="choice" for="q8_3"><input id="q8_3" type="radio" name="q8" value="3" required><span class="choice-number">3</span><span>Slightly more true than untrue of me</span></label><label class="choice" for="q8_4"><input id="q8_4" type="radio" name="q8" value="4" required><span class="choice-number">4</span><span>Moderately true of me</span></label><label class="choice" for="q8_5"><input id="q8_5" type="radio" name="q8" value="5" required><span class="choice-number">5</span><span>Mostly true of me</span></label><label class="choice" for="q8_6"><input id="q8_6" type="radio" name="q8" value="6" required><span class="choice-number">6</span><span>Describes me perfectly</span></label></div></fieldset>\n<fieldset class="question"><legend><strong>9.</strong> My family was different from the families around us.</legend><div class="choices"><label class="choice" for="q9_1"><input id="q9_1" type="radio" name="q9" value="1" required><span class="choice-number">1</span><span>Completely untrue of me</span></label><label class="choice" for="q9_2"><input id="q9_2" type="radio" name="q9" value="2" required><span class="choice-number">2</span><span>Mostly untrue of me</span></label><label class="choice" for="q9_3"><input id="q9_3" type="radio" name="q9" value="3" required><span class="choice-number">3</span><span>Slightly more true than untrue of me</span></label><label class="choice" for="q9_4"><input id="q9_4" type="radio" name="q9" value="4" required><span class="choice-number">4</span><span>Moderately true of me</span></label><label class="choice" for="q9_5"><input id="q9_5" type="radio" name="q9" value="5" required><span class="choice-number">5</span><span>Mostly true of me</span></label><label class="choice" for="q9_6"><input id="q9_6" type="radio" name="q9" value="6" required><span class="choice-number">6</span><span>Describes me perfectly</span></label></div></fieldset>\n<fieldset class="question"><legend><strong>10.</strong> I feel disconnected from the community at large.</legend><div class="choices"><label class="choice" for="q10_1"><input id="q10_1" type="radio" name="q10" value="1" required><span class="choice-number">1</span><span>Completely untrue of me</span></label><label class="choice" for="q10_2"><input id="q10_2" type="radio" name="q10" value="2" required><span class="choice-number">2</span><span>Mostly untrue of me</span></label><label class="choice" for="q10_3"><input id="q10_3" type="radio" name="q10" value="3" required><span class="choice-number">3</span><span>Slightly more true than untrue of me</span></label><label class="choice" for="q10_4"><input id="q10_4" type="radio" name="q10" value="4" required><span class="choice-number">4</span><span>Moderately true of me</span></label><label class="choice" for="q10_5"><input id="q10_5" type="radio" name="q10" value="5" required><span class="choice-number">5</span><span>Mostly true of me</span></label><label class="choice" for="q10_6"><input id="q10_6" type="radio" name="q10" value="6" required><span class="choice-number">6</span><span>Describes me perfectly</span></label></div></fieldset></div>
+  <section class="name-panel">
+    <p><strong>Privacy notice:</strong> Your name and answers will be collected
+    and stored in a private Google spreadsheet accessible to the questionnaire
+    administrator. This questionnaire is not anonymous.</p>
+    <label><input id="privacyConsent" type="checkbox" required>
+      I understand that my name and answers will be stored for review.</label>
+  </section>
+  <div class="actions">
+    <button id="submitButton" type="submit">Submit answers and calculate score</button>
+    <a class="return-link" href="index.html">Return to Reading</a>
+  </div>
+  <p id="formError" class="status" role="alert" hidden></p>
+</form>
+
+<section id="results" class="results" aria-live="polite" hidden>
+  <h2>Your Results</h2>
+  <p id="resultName"></p>
+  <p class="score" id="totalScore"></p>
+  <p id="interpretation"></p>
+  <div id="highAnswerWarning" class="result-warning" hidden>
+    You selected 5 or 6 for at least one statement. The original questionnaire
+    notes that the lifetrap may still apply even when the total score is low.
+  </div>
+  <h3>Your individual answers</h3>
+  <ol id="answerSummary" class="answer-list"></ol>
+  <p id="storageStatus" class="status" role="status"></p>
+  <p class="small-note">This is a questionnaire-based self-assessment, not a clinical diagnosis.</p>
+  <a class="return-link" href="index.html">Return to Reading</a>
+</section>
+</main>
+
+<script>
+"use strict";
+const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwn3lAIbP_uTg8UnxrCrxYYiL2S_N75-7WCOKoea9mIXEClbmsTnHJO1X1KEKn0LCI/exec";
+const QUESTIONS = ["I feel very self-conscious in social situations.", "I feel dull and boring at parties and other gatherings. I never know what to say.", "The people I want as friends are above me in some way (e.g., looks, popularity, wealth, status, education, career).", "I would rather avoid than attend most social functions.", "I feel unattractiveâ€”too fat, thin, tall, short, ugly, etc.", "I feel fundamentally different from other people.", "I do not belong anywhere. I am a loner.", "I always feel on the outside of groups.", "My family was different from the families around us.", "I feel disconnected from the community at large."];
+const SCALE = ["Completely untrue of me", "Mostly untrue of me", "Slightly more true than untrue of me", "Moderately true of me", "Mostly true of me", "Describes me perfectly"];
+
+const form = document.getElementById("questionnaireForm");
+const submitButton = document.getElementById("submitButton");
+const formError = document.getElementById("formError");
+
+function getInterpretation(score) {
+  if (score <= 19) return "Very low. This lifetrap probably does not apply to you.";
+  if (score <= 29) return "Fairly low. This lifetrap may only apply occasionally.";
+  if (score <= 39) return "Moderate. This lifetrap is an issue in your life.";
+  if (score <= 49) return "High. This is definitely an important lifetrap for you.";
+  if (score <= 60) return "Very high. This is definitely one of your core lifetraps.";
+  throw new Error("Score outside the valid range.");
+}
+
+function showError(message) {
+  formError.textContent = message;
+  formError.hidden = false;
+}
+
+function displayResults(name, answers, total, interpretation) {
+  document.getElementById("resultName").textContent = "Member: " + name;
+  document.getElementById("totalScore").textContent = "Total Social Exclusion Score: " + total + " / 60";
+  document.getElementById("interpretation").textContent = interpretation;
+  document.getElementById("highAnswerWarning").hidden = !answers.some(value => value >= 5);
+
+  const list = document.getElementById("answerSummary");
+  list.replaceChildren();
+  answers.forEach((answer, index) => {
+    const item = document.createElement("li");
+    item.textContent = QUESTIONS[index] + " â€” " + answer + " (" + SCALE[answer - 1] + ")";
+    list.appendChild(item);
+  });
+
+  document.getElementById("results").hidden = false;
+  document.getElementById("results").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+async function sendToGoogleSheets(payload) {
+  if (!APPS_SCRIPT_URL) {
+    return "Google Sheets is not configured. Your result is shown above, but it has NOT been saved online.";
+  }
+  try {
+    // no-cors sends the request but intentionally makes its response unreadable.
+    // Therefore the browser cannot confirm that Google Sheets saved the row.
+    await fetch(APPS_SCRIPT_URL, {
+      method: "POST",
+      mode: "no-cors",
+      redirect: "follow",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(payload)
+    });
+    return "Submission request sent. The browser cannot verify whether Google Sheets saved it; the administrator should check the spreadsheet.";
+  } catch (error) {
+    return "The submission could not be sent. Your score is still displayed above, but it has NOT been confirmed as saved.";
+  }
+}
+
+form.addEventListener("submit", async event => {
+  event.preventDefault();
+  formError.hidden = true;
+  if (!form.reportValidity()) return;
+
+  const name = document.getElementById("memberName").value.trim();
+  if (!name) return showError("Please enter your name.");
+
+  const answers = [];
+  for (let number = 1; number <= 10; number++) {
+    const selected = form.querySelector('input[name="q' + number + '"]:checked');
+    if (!selected) return showError("Please answer all ten questions.");
+    const answer = Number(selected.value);
+    if (!Number.isInteger(answer) || answer < 1 || answer > 6) {
+      return showError("Every answer must be an integer from 1 to 6.");
+    }
+    answers.push(answer);
+  }
+
+  const total = answers.reduce((sum, answer) => sum + answer, 0);
+  const interpretation = getInterpretation(total);
+
+  // Show the local result immediately, independently of network submission.
+  displayResults(name, answers, total, interpretation);
+
+  const payload = {
+    memberName: name,
+    answers: answers,
+    totalScore: total,
+    interpretation: interpretation,
+    submittedAt: new Date().toISOString()
+  };
+
+  submitButton.disabled = true;
+  submitButton.textContent = "Sending submissionâ€¦";
+  const status = await sendToGoogleSheets(payload);
+  document.getElementById("storageStatus").textContent = status;
+  submitButton.disabled = false;
+  submitButton.textContent = "Submit answers and calculate score";
+});
+</script>
+</body>
+</html>
